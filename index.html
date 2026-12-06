@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constelación Abby: 24 días contigo 🌠</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Configuración de tipografías, paleta de noche estrellada y animaciones personalizadas
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#050814',
+                            900: '#0b1124',
+                            800: '#131c3a',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo profundo de noche estrellada */
+        body {
+            background: radial-gradient(ellipse at top, #17153b 0%, #0b1124 45%, #050814 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Tarjeta lista para abrir con resplandor dorado */
+        .card-ready {
+            background: linear-gradient(145deg, rgba(30, 27, 75, 0.85), rgba(15, 23, 42, 0.92));
+            border: 1.5px solid rgba(251, 191, 36, 0.75);
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.22), inset 0 0 12px rgba(251, 191, 36, 0.08);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-ready:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #fde68a;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.38), inset 0 0 16px rgba(251, 191, 36, 0.15);
+        }
+
+        /* Tarjeta ya abierta */
+        .card-opened {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(9, 13, 28, 0.85));
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            transition: all 0.3s ease;
+        }
+
+        .card-opened:hover {
+            transform: translateY(-3px);
+            border-color: rgba(251, 191, 36, 0.6);
+            background: linear-gradient(145deg, rgba(23, 33, 62, 0.8), rgba(12, 18, 38, 0.9));
+        }
+
+        /* Tarjeta bloqueada para días futuros */
+        .card-locked {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .card-locked:hover {
+            border-color: rgba(148, 163, 184, 0.28);
+            background: rgba(15, 23, 42, 0.55);
+        }
+
+        /* Tarjeta conmemorativa especial del 5 de diciembre (Aniversario): siempre brillante */
+        .card-anniversary {
+            background: linear-gradient(145deg, rgba(65, 28, 56, 0.92), rgba(30, 27, 75, 0.95) 55%, rgba(15, 23, 42, 0.98));
+            border: 2px solid #fbbf24;
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.38), 0 0 18px rgba(244, 63, 94, 0.28), inset 0 0 18px rgba(251, 191, 36, 0.18);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-anniversary:hover {
+            transform: translateY(-6px) scale(1.03);
+            border-color: #fde68a;
+            box-shadow: 0 12px 35px rgba(251, 191, 36, 0.52), 0 0 26px rgba(244, 63, 94, 0.38), inset 0 0 24px rgba(251, 191, 36, 0.26);
+        }
+
+        /* Ventana modal tipo cristal oscuro */
+        .glass-modal {
+            background: linear-gradient(160deg, rgba(22, 27, 56, 0.96) 0%, rgba(10, 14, 30, 0.98) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.85), 0 0 40px rgba(251, 191, 36, 0.15);
+        }
+
+        /* Scrollbar elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Renderiza emojis fuera de cualquier clip de texto degradado para evitar cuadros amarillos */
+        .emoji-clean {
+            background: none !important;
+            -webkit-background-clip: initial !important;
+            background-clip: initial !important;
+            -webkit-text-fill-color: initial !important;
+            color: #fde68a;
+            display: inline-block;
+        }
+
+        /* Números alineados para que el 24 y los números del calendario luzcan uniformes */
+        .lining-figures {
+            font-variant-numeric: lining-nums tabular-nums;
+            font-feature-settings: "lnum" 1, "tnum" 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-amber-400/30 selection:text-amber-200">
+
+    <!-- Lienzo animado de cielo estrellado, estrellas fugaces y nieve cayendo -->
+    <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Nebulosas suaves de fondo -->
+    <div class="fixed top-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-indigo-600/10 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed top-[40%] left-[50%] -translate-x-1/2 w-[50vw] h-[30vw] rounded-full bg-rose-500/5 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Contenedor Principal -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Encabezado Romántico -->
+        <header class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <!-- Ícono flotante de luna y estrella -->
+            <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-amber-300/20 to-amber-500/5 border border-amber-400/40 shadow-[0_0_30px_rgba(251,191,36,0.25)] mb-5 animate-float">
+                <svg class="w-9 h-9 sm:w-11 sm:h-11 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 4l.6 1.8L18.4 6.4l-1.8.6L16 8.8l-.6-1.8-1.8-.6 1.8-.6L16 4z" fill="currentColor" />
+                </svg>
+            </div>
+
+            <!-- Insignia superior -->
+            <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs sm:text-sm font-medium tracking-wider uppercase mb-3">
+                ✦ FELIZ ANIVERSARIO ✦
+            </div>
+
+            <!-- Título principal en dos líneas con números alineados y emoji limpio -->
+            <h1 class="font-serif lining-figures text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-4 drop-shadow-sm flex flex-col items-center">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-100">
+                    Constelación Abby:
+                </span>
+                <span class="block mt-1 sm:mt-2 text-2xl sm:text-4xl md:text-5xl">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-100">24 días contigo</span>
+                    <span class="emoji-clean ml-1.5" aria-hidden="true">🌠</span>
+                </span>
+            </h1>
+
+            <!-- Subtítulo exacto -->
+            <p class="text-slate-300 text-base sm:text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                24 noches estrelladas y un motivo por día para amarte por hoy y siempre, Pierina Abigail. Abre cada estrella desde el 1 de diciembre hasta hoy para descubrir tus sorpresas, mi amor.
+            </p>
+
+            <!-- Barra de estado en tiempo real -->
+            <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-slate-900/75 border border-slate-700/60 backdrop-blur-md shadow-lg text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    <span id="current-date-display">Cargando fecha...</span>
+                </div>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <div class="flex items-center gap-1.5 text-amber-300 font-medium">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span id="unlocked-counter">0 de 24 desbloqueados</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cuadrícula de los 24 días -->
+        <main>
+            <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-5">
+                <!-- Generado dinámicamente vía JavaScript -->
+            </div>
+        </main>
+
+        <!-- Pie de página con interruptor de Modo Vista Previa -->
+        <footer class="mt-14 pt-6 border-t border-slate-800/80 text-center text-slate-400 text-xs sm:text-sm space-y-4">
+            <p class="font-serif italic text-amber-200/80 text-base">
+                "Bajo este mismo cielo estrellado, cada día contigo es mi regalo favorito." ❤️
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <div class="relative group inline-flex items-center">
+                    <button id="preview-toggle-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700/70 text-slate-400 hover:text-amber-300 text-xs transition-colors cursor-pointer">
+                        <span id="preview-indicator" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                        <span id="preview-label">Modo Vista Previa (Solo para ti): Desactivado</span>
+                    </button>
+                    <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 rounded-xl bg-slate-950 border border-amber-400/30 text-[11px] text-slate-300 shadow-xl z-30">
+                        Actívalo para abrir y revisar los 24 días libremente en cualquier momento.
+                    </div>
+                </div>
+
+                <button id="reset-progress-btn" type="button" class="text-[11px] text-slate-500 hover:text-slate-300 underline decoration-slate-700 underline-offset-2 transition-colors cursor-pointer">
+                    Reiniciar historial leído
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Sorpresa -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true">
+        <div id="gift-modal-card" class="glass-modal relative w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+
+            <!-- Botón Cerrar -->
+            <button id="close-modal-btn" type="button" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800/80 hover:bg-amber-400/20 border border-slate-700 hover:border-amber-400/50 flex items-center justify-center text-slate-300 hover:text-amber-300 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Encabezado del día en el modal -->
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-4">
+                <span>✦</span>
+                <span id="modal-day-badge">DÍA 1 DE DICIEMBRE</span>
+                <span>✦</span>
+            </div>
+
+            <!-- Ícono temático -->
+            <div id="modal-icon" class="emoji-clean text-5xl sm:text-6xl mb-3 drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]">
+                ✨
+            </div>
+
+            <!-- Título del regalo -->
+            <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-amber-100 mb-4 leading-snug">
+                Título de la sorpresa
+            </h2>
+
+            <!-- Imagen opcional -->
+            <div id="modal-image-container" class="hidden mb-5 rounded-2xl overflow-hidden border border-amber-400/30 shadow-lg">
+                <img id="modal-image" src="" alt="Recuerdo especial" class="w-full h-52 object-cover" onerror="this.parentElement.classList.add('hidden')">
+            </div>
+
+            <!-- Carta o mensaje principal -->
+            <div class="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4 sm:p-5 mb-5 text-left">
+                <p id="modal-message" class="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                    Mensaje aquí...
+                </p>
+            </div>
+
+            <!-- Bloque extra de vale o dedicatoria musical -->
+            <div id="modal-extra-box" class="hidden mb-6 p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-400/10 to-rose-500/15 border border-dashed border-amber-400/60">
+                <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold mb-1" id="modal-extra-label">
+                    🎟️ VALE ESPECIAL
+                </div>
+                <p id="modal-extra-text" class="text-white font-medium text-sm sm:text-base">
+                    Detalle extra
+                </p>
+                <p id="modal-extra-note" class="hidden mt-1.5 text-xs text-amber-100/80 italic"></p>
+                <a id="modal-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs sm:text-sm transition-transform active:scale-95 shadow-md">
+                    <span id="modal-link-label">Escuchar / Abrir enlace</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Botones inferiores del modal -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="claim-btn" type="button" class="w-full sm:w-auto flex-1 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-[0_0_20px_rgba(251,191,36,0.3)] transition-all active:scale-95 cursor-pointer">
+                    Guardar Recuerdo 💗
+                </button>
+                <button id="next-day-btn" type="button" class="hidden w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 font-medium text-sm transition-colors cursor-pointer">
+                    Siguiente Día →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación flotante -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[92%] max-w-md">
+        <div class="px-5 py-3.5 rounded-2xl bg-slate-900/95 border border-amber-400/50 shadow-[0_10px_30px_rgba(0,0,0,0.85)] backdrop-blur-md flex items-center gap-3">
+            <span class="emoji-clean text-2xl flex-shrink-0" id="toast-icon">🔒</span>
+            <p class="text-xs sm:text-sm text-amber-100 font-medium leading-snug" id="toast-message">
+                Mensaje de notificación
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // CONTENIDO DE LOS 24 DÍAS DE DICIEMBRE PARA ABBY
+        // ============================================================================
+        const regalos = [
+            {
+                dia: 1,
+                icono: "✨",
+                titulo: "El Comienzo de Nuestras Estrellas",
+                mensaje: "Iniciamos esta cuenta regresiva del 1 al 5 de diciembre rumbo a nuestro aniversario, y seguimos iluminando cada noche juntos. Gracias por llenar mis días de luz, ternura y motivos para sonreír, mi amor.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por una carta escrita a mano + un abrazo infinito apenas nos veamos.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 2,
+                icono: "🌙",
+                titulo: "Tu Sonrisa Favorita",
+                mensaje: "En esta cuenta regresiva hacia nuestro 5 de diciembre no dejo de pensar en lo feliz que me haces. Si me pidieran elegir una sola vista para ver el resto de mi vida, siempre elegiría tu sonrisa, mi amor. Tiene el poder de iluminar hasta el día más cansado.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 3,
+                icono: "🍫",
+                titulo: "Un Antojo Dulce para Ti",
+                mensaje: "A solo dos días de celebrar nuestro aniversario, quería consentirte como te mereces. Porque alguien tan dulce como tú merece engreírse siempre: hoy eliges tu chocolate, helado o postre favorito.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale oficial por tu postre o dulce favorito (sin excusas).",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 4,
+                icono: "🎵",
+                titulo: "La Víspera de Nuestro Día",
+                mensaje: "¡Ya casi es 5 de diciembre! Cada vez que suena esta melodía, es imposible no pensar en ti, en todo lo que hemos vivido y en lo afortunado que soy de tenerte en mi vida, mi amor.",
+                tipoExtra: "cancion",
+                textoExtra: "🎧 Dedicatoria musical especial para celebrar nuestro amor.",
+                linkUrl: "https://open.spotify.com",
+                linkTexto: "Escuchar / Abrir enlace",
+                linkNote: "Dale play y piensa en nosotros — puedes editar linkUrl, linkTexto y linkNote cuando quieras.",
+                imagenUrl: ""
+            },
+            {
+                dia: 5,
+                icono: "💖",
+                titulo: "¡Feliz Aniversario, Abichuela! ❤️",
+                mensaje: "¡Llegó nuestro día especial! Cada 5 de diciembre celebro nuestro aniversario, mi Abigail hermosa. No hay palabras suficientes para agradecerte por cada risa, cada abrazo, tu ternura y por iluminar mis días desde que llegaste a mi vida.\n\nEres mi persona favorita, mi mejor coincidencia y el amor que quiero cuidar hoy y siempre. ¡Feliz aniversario, mi amor!",
+                tipoExtra: "vale",
+                textoExtra: "👑 VALE ESPECIAL DE ANIVERSARIO: Una cita inolvidable para celebrar nuestro amor.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 6,
+                icono: "🎬",
+                titulo: "Noche de Películas o Series",
+                mensaje: "Hoy tú eliges la película, la serie o el maratón que quieras ver. Me encanta compartir estos ratos tranquilos contigo, escuchando tus comentarios y riéndonos juntos.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por una noche de películas elegidas 100% por ti.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 7,
+                icono: "💌",
+                titulo: "Lo que Más Admiro de Ti",
+                mensaje: "Admiro tu corazón tan noble, la dulzura con la que tratas a quienes quieres y las ganas que le pones a cada cosa. Estar a tu lado me inspira a ser mejor cada día.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 8,
+                icono: "📸",
+                titulo: "Un Recuerdo en Fotografía",
+                mensaje: "Cada foto a tu lado guarda un pedacito de felicidad pura. Si hoy te tomas una selfie linda, guárdala como uno de mis tesoros favoritos.",
+                tipoExtra: "vale",
+                textoExtra: "📸 Detalle del día: Una foto bonita o sesión de fotos en nuestra próxima salida.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 9,
+                icono: "🍔",
+                titulo: "Cita Gastronómica",
+                mensaje: "Uno de mis planes favoritos es compartir buena comida contigo y conversar sin prisa. Hoy te toca elegir ese antojo salado que tanto te gusta.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por salir a comer tu comida favorita juntos.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 10,
+                icono: "🌟",
+                titulo: "Diez Estrellas en Nuestro Cielo",
+                mensaje: "Ya vamos por el día 10 de diciembre y sigo sintiendo esa misma emoción bonita cada vez que pienso en ti. Gracias por hacerme tan feliz, mi amor.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 11,
+                icono: "💆‍♀️",
+                titulo: "Momento de Calma y Mimos",
+                mensaje: "Cuando los días se sienten pesados, quiero ser tu remanso de paz. Hoy te toca descansar, respirar tranquila y dejarte consentir.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por un masaje relajante y muchos mimos.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 12,
+                icono: "🌌",
+                titulo: "La Mitad de Nuestro Camino",
+                mensaje: "Llegamos a la mitad de este calendario. Cada estrella abierta es un recordatorio de cuánto significas para mí y de lo mucho que te amo.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 13,
+                icono: "🍦",
+                titulo: "Caminata y Algo Rico",
+                mensaje: "A veces los mejores momentos son los más sencillos: caminar de la mano, platicar de todo y de nada, y compartir algo dulce o frío.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por una tarde de helado, café o bebida favorita juntos.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 14,
+                icono: "🧸",
+                titulo: "Mi Lugar Seguro",
+                mensaje: "Contigo siempre me siento en casa. Gracias por tu cariño sincero, por escucharme y por hacer que todo tenga un brillo distinto.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 15,
+                icono: "🎶",
+                titulo: "Nuestra Banda Sonora",
+                mensaje: "Hay canciones que se quedan pegadas al corazón porque nos recuerdan momentos especiales. Aquí tienes otro rincón musical para ti.",
+                tipoExtra: "cancion",
+                textoExtra: "🎵 Escucha nuestra canción y guarda este momento.",
+                linkUrl: "https://www.youtube.com",
+                linkTexto: "Escuchar / Abrir enlace",
+                linkNote: "Puedes cambiar este enlace por tu canción o playlist favorita.",
+                imagenUrl: ""
+            },
+            {
+                dia: 16,
+                icono: "👑",
+                titulo: "Día de Decisión Libre",
+                mensaje: "Hoy el plan lo marcas tú. Si quieres salir, quedarte descansando o pedir algo rico, yo encantado de acompañarte en lo que elijas.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale comodín: Tú eliges el plan del día.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 17,
+                icono: "✨",
+                titulo: "Tus Pequeños Detalles",
+                mensaje: "Me enamoran tus gestos espontáneos, tu risa, tu voz y la forma tan genuina en la que demuestras cariño. Todo en ti es especial.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 18,
+                icono: "🌅",
+                titulo: "Una Tarde para Nosotros",
+                mensaje: "Qué bonito es planear tardes tranquilas donde el tiempo parezca ir más lento, solo disfrutando de nuestra compañía.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por una tarde especial o paseo al atardecer juntos.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 19,
+                icono: "💖",
+                titulo: "Tres Motivos para Amarte",
+                mensaje: "1. Porque haces que cada día valga más la pena.\n2. Porque tu sonrisa me alegra el alma.\n3. Porque eres tú, con ese corazón tan único que tienes.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 20,
+                icono: "🎁",
+                titulo: "Un Detalle Guardado",
+                mensaje: "Ya estamos en la recta final de este calendario de diciembre, y sigo guardando cariño y sorpresas para seguir celebrándonos.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por un detallito sorpresa en nuestra próxima cita.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 21,
+                icono: "🌠",
+                titulo: "Un Deseo bajo las Estrellas",
+                mensaje: "Si hoy cruzara una estrella fugaz por el cielo, pediría que nunca nos falten motivos para sonreír, cuidarnos y seguir caminando juntos.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 22,
+                icono: "🥂",
+                titulo: "Por lo que Viene Juntos",
+                mensaje: "Me llena de ilusión pensar en todo lo que aún podemos construir, conocer y celebrar. El futuro se ve mucho más bonito contigo.",
+                tipoExtra: "",
+                textoExtra: "",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 23,
+                icono: "🕯️",
+                titulo: "Casi al Final del Recorrido",
+                mensaje: "Mañana abrimos la última estrella de este calendario, pero mi cariño por ti sigue creciendo cada día. Gracias por este diciembre tan especial.",
+                tipoExtra: "vale",
+                textoExtra: "🎟️ Vale por un abrazo largo y un beso lleno de cariño.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            },
+            {
+                dia: 24,
+                icono: "🎄",
+                titulo: "¡Feliz Nochebuena y Feliz Aniversario, Mi Amor!",
+                mensaje: "Llegamos al día 24 de esta constelación dedicada a ti. Ojalá cada estrella abierta te haya recordado lo inmensamente importante que eres para mí. ¡Te amo muchísimo!",
+                tipoExtra: "vale",
+                textoExtra: "👑 GRAN VALE FINAL: Una cita muy especial para celebrar nuestro amor.",
+                linkUrl: "",
+                linkTexto: "",
+                linkNote: "",
+                imagenUrl: ""
+            }
+        ];
+
+        // ============================================================================
+        // ESTADO Y LÓGICA DEL CALENDARIO
+        // ============================================================================
+        const STORAGE_KEY = 'constelacion_abby_opened_days_v1';
+        let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        let previewMode = false;
+        let currentModalDay = null;
+        let toastTimeout = null;
+
+        // Determina el máximo día de diciembre desbloqueado según la fecha real o el Modo Vista Previa
+        function getMaxUnlockedDecemberDay() {
+            if (previewMode) return 24;
+
+            const now = new Date();
+            const month = now.getMonth(); // 11 = Diciembre
+            const day = now.getDate();
+
+            if (month === 11) {
+                return Math.min(day, 24);
+            } else if (month < 11) {
+                return 0;
+            } else {
+                return 24;
+            }
+        }
+
+        // Formatea la fecha actual en español
+        function formatSpanishDate() {
+            const now = new Date();
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            const formatted = now.toLocaleDateString('es-ES', options);
+            return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }
+
+        // Muestra una notificación breve en pantalla
+        function showToast(message, icon = '🔒') {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.textContent = icon;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3800);
+        }
+
+        // Renderiza las 24 tarjetas en la cuadrícula
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const maxUnlocked = getMaxUnlockedDecemberDay();
+
+            document.getElementById('current-date-display').textContent = `Hoy: ${formatSpanishDate()}`;
+            document.getElementById('unlocked-counter').textContent = `${maxUnlocked} de 24 desbloqueados`;
+
+            grid.innerHTML = '';
+
+            regalos.forEach((item) => {
+                const isUnlocked = item.dia <= maxUnlocked;
+                const isOpened = openedDays.includes(item.dia);
+                const isAnniversary = item.dia === 5;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.setAttribute('aria-label', isAnniversary ? '5 de diciembre - Aniversario' : `Día ${item.dia} de diciembre`);
+
+                if (isUnlocked && isAnniversary) {
+                    // Tarjeta conmemorativa del Día 5 (Aniversario): mantiene siempre su brillo dorado y rosado aunque esté abierta
+                    card.className = 'card-anniversary relative group rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between min-h-[145px] sm:min-h-[165px] cursor-pointer text-center overflow-hidden';
+                    card.innerHTML = `
+                        <div class="w-full flex items-center justify-between gap-1">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400/25 to-rose-500/25 border border-amber-300/60 text-amber-200 text-[9px] sm:text-[10px] font-bold tracking-wider uppercase">
+                                5 DIC • ANIVERSARIO ❤️
+                            </span>
+                            ${isOpened ? `
+                                <span class="text-emerald-300 flex-shrink-0" title="Leído">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                </span>
+                            ` : `
+                                <span class="flex h-2.5 w-2.5 flex-shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-rose-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-300"></span>
+                                </span>
+                            `}
+                        </div>
+                        <div class="my-1 flex items-center justify-center gap-1.5">
+                            <span class="font-serif lining-figures text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 drop-shadow-[0_0_12px_rgba(251,191,36,0.55)]">
+                                5
+                            </span>
+                            <span class="emoji-clean text-xl sm:text-2xl animate-pulse">💖</span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[10px] sm:text-[11px] font-bold shadow-sm group-hover:from-amber-300 group-hover:to-amber-400 transition-all">
+                            ${isOpened ? '❤️ Nuestro Día' : '✨ ¡Abre nuestro día!'}
+                        </span>
+                    `;
+                    card.addEventListener('click', () => openGiftModal(item));
+
+                } else if (isUnlocked && !isOpened) {
+                    // Día desbloqueado aún no abierto
+                    card.className = 'card-ready relative group rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between min-h-[145px] sm:min-h-[165px] cursor-pointer text-center overflow-hidden';
+                    card.innerHTML = `
+                        <div class="absolute top-2.5 right-2.5">
+                            <span class="flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-amber-300/90">Diciembre</span>
+                        <div class="my-1">
+                            <span class="font-serif lining-figures text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-100 to-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.4)]">
+                                ${item.dia}
+                            </span>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[11px] font-semibold group-hover:bg-amber-400 group-hover:text-slate-950 transition-colors">
+                            ✨ ¡Listo para abrir!
+                        </span>
+                    `;
+                    card.addEventListener('click', () => openGiftModal(item));
+
+                } else if (isUnlocked && isOpened) {
+                    // Día ya abierto
+                    card.className = 'card-opened relative group rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between min-h-[145px] sm:min-h-[165px] cursor-pointer text-center';
+                    card.innerHTML = `
+                        <div class="w-full flex items-center justify-between text-[11px] text-slate-400">
+                            <span class="font-medium lining-figures">Día ${item.dia}</span>
+                            <span class="text-emerald-400/90 flex items-center gap-0.5 font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                Leído
+                            </span>
+                        </div>
+                        <div class="emoji-clean text-3xl sm:text-4xl my-1 group-hover:scale-110 transition-transform">
+                            ${item.icono}
+                        </div>
+                        <p class="text-xs text-amber-100/85 font-medium line-clamp-2 leading-tight">
+                            ${item.titulo}
+                        </p>
+                    `;
+                    card.addEventListener('click', () => openGiftModal(item));
+
+                } else {
+                    // Día futuro bloqueado
+                    card.className = 'card-locked relative rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between min-h-[145px] sm:min-h-[165px] cursor-pointer text-center select-none';
+                    card.innerHTML = `
+                        <div class="w-full flex justify-end">
+                            <svg class="w-4 h-4 text-amber-400/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <div class="my-1">
+                            <span class="font-serif lining-figures text-3xl sm:text-4xl font-bold text-slate-500">
+                                ${item.dia}
+                            </span>
+                        </div>
+                        <span class="text-[11px] text-slate-400 font-medium lining-figures">
+                            Disponible el ${item.dia} de Dic
+                        </span>
+                    `;
+                    card.addEventListener('click', () => {
+                        card.classList.remove('animate-shake');
+                        void card.offsetWidth;
+                        card.classList.add('animate-shake');
+                        showToast(
+                            `¡Tranquila, mi amor! ✨ Aún falta para el ${item.dia} de diciembre. Las estrellas están preparando tu sorpresa 💗`,
+                            '🌙'
+                        );
+                    });
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Abre la ventana modal con el detalle del día seleccionado
+        function openGiftModal(item) {
+            currentModalDay = item.dia;
+            const modal = document.getElementById('gift-modal');
+            const modalCard = document.getElementById('gift-modal-card');
+
+            document.getElementById('modal-day-badge').textContent = item.dia === 5
+                ? '5 DE DICIEMBRE • NUESTRO ANIVERSARIO ❤️'
+                : `DÍA ${item.dia} DE DICIEMBRE`;
+            document.getElementById('modal-icon').textContent = item.icono;
+            document.getElementById('modal-title').textContent = item.titulo;
+            document.getElementById('modal-message').textContent = item.mensaje;
+
+            // Imagen opcional
+            const imgContainer = document.getElementById('modal-image-container');
+            const imgEl = document.getElementById('modal-image');
+            if (item.imagenUrl && item.imagenUrl.trim() !== '') {
+                imgEl.src = item.imagenUrl;
+                imgContainer.classList.remove('hidden');
+            } else {
+                imgContainer.classList.add('hidden');
+            }
+
+            // Bloque extra: vale o dedicatoria musical
+            const extraBox = document.getElementById('modal-extra-box');
+            const extraLabel = document.getElementById('modal-extra-label');
+            const extraText = document.getElementById('modal-extra-text');
+            const extraNote = document.getElementById('modal-extra-note');
+            const linkBtn = document.getElementById('modal-link-btn');
+            const linkLabel = document.getElementById('modal-link-label');
+
+            if (item.tipoExtra && item.textoExtra) {
+                extraBox.classList.remove('hidden');
+                extraLabel.textContent = item.tipoExtra === 'cancion'
+                    ? '🎵 DEDICATORIA MUSICAL'
+                    : '🎟️ VALE ESPECIAL';
+                extraText.textContent = item.textoExtra;
+
+                if (item.linkNote && item.linkNote.trim() !== '') {
+                    extraNote.textContent = item.linkNote;
+                    extraNote.classList.remove('hidden');
+                } else {
+                    extraNote.classList.add('hidden');
+                }
+
+                if (item.linkUrl && item.linkUrl.trim() !== '') {
+                    linkBtn.href = item.linkUrl;
+                    linkLabel.textContent = (item.linkTexto && item.linkTexto.trim() !== '')
+                        ? item.linkTexto
+                        : 'Escuchar / Abrir enlace';
+                    linkBtn.classList.remove('hidden');
+                } else {
+                    linkBtn.classList.add('hidden');
+                }
+            } else {
+                extraBox.classList.add('hidden');
+            }
+
+            // Mostrar botón "Siguiente Día →" si el día siguiente también está desbloqueado
+            const maxUnlocked = getMaxUnlockedDecemberDay();
+            const nextBtn = document.getElementById('next-day-btn');
+            if (item.dia < maxUnlocked) {
+                nextBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+
+            // Registrar día como leído
+            if (!openedDays.includes(item.dia)) {
+                openedDays.push(item.dia);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(openedDays));
+                renderCalendar();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalCard.classList.remove('scale-95');
+                modalCard.classList.add('scale-100');
+            });
+        }
+
+        // Cierra la ventana modal
+        function closeGiftModal() {
+            const modal = document.getElementById('gift-modal');
+            const modalCard = document.getElementById('gift-modal-card');
+
+            modal.classList.add('opacity-0');
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // Eventos del modal y controles
+        document.getElementById('close-modal-btn').addEventListener('click', closeGiftModal);
+        document.getElementById('claim-btn').addEventListener('click', () => {
+            closeGiftModal();
+            showToast('¡Recuerdo guardado en tu constelación, mi amor! 💗', '💖');
+        });
+
+        document.getElementById('next-day-btn').addEventListener('click', () => {
+            if (currentModalDay && currentModalDay < 24) {
+                const nextItem = regalos.find(r => r.dia === currentModalDay + 1);
+                if (nextItem) openGiftModal(nextItem);
+            }
+        });
+
+        document.getElementById('gift-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'gift-modal') closeGiftModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeGiftModal();
+        });
+
+        document.getElementById('preview-toggle-btn').addEventListener('click', () => {
+            previewMode = !previewMode;
+            const indicator = document.getElementById('preview-indicator');
+            const label = document.getElementById('preview-label');
+
+            if (previewMode) {
+                indicator.classList.remove('bg-slate-500');
+                indicator.classList.add('bg-amber-400', 'animate-ping');
+                label.textContent = 'Modo Vista Previa (Solo para ti): ACTIVADO';
+                label.classList.add('text-amber-300');
+                showToast('Modo Vista Previa activado: puedes revisar los 24 días.', '👀');
+            } else {
+                indicator.classList.remove('bg-amber-400', 'animate-ping');
+                indicator.classList.add('bg-slate-500');
+                label.textContent = 'Modo Vista Previa (Solo para ti): Desactivado';
+                label.classList.remove('text-amber-300');
+                showToast('Modo Vista Previa desactivado: bloqueo por fecha activo.', '🔒');
+            }
+            renderCalendar();
+        });
+
+        document.getElementById('reset-progress-btn').addEventListener('click', () => {
+            openedDays = [];
+            localStorage.removeItem(STORAGE_KEY);
+            renderCalendar();
+            showToast('Historial de tarjetas leídas reiniciado.', '🔄');
+        });
+
+        // ============================================================================
+        // CIELO ESTRELLADO, ESTRELLAS FUGACES Y NIEVE CAYENDO
+        // ============================================================================
+        function initStarfield() {
+            const canvas = document.getElementById('starfield');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let stars = [];
+            let shootingStars = [];
+            let snowflakes = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                createStars();
+                createSnowflakes();
+            }
+
+            function createStars() {
+                const count = Math.min(Math.floor((width * height) / 6500), 220);
+                stars = [];
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.6 + 0.3,
+                        alpha: Math.random(),
+                        speed: Math.random() * 0.015 + 0.004,
+                        isGold: Math.random() > 0.78
+                    });
+                }
+            }
+
+            function createSnowflakes() {
+                const count = Math.min(Math.floor((width * height) / 16000), 85);
+                snowflakes = [];
+                for (let i = 0; i < count; i++) {
+                    snowflakes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 2.2 + 0.8,
+                        speedY: Math.random() * 0.9 + 0.4,
+                        drift: Math.random() * 0.6 - 0.3,
+                        phase: Math.random() * Math.PI * 2,
+                        opacity: Math.random() * 0.55 + 0.25
+                    });
+                }
+            }
+
+            function spawnShootingStar() {
+                shootingStars.push({
+                    x: Math.random() * width * 0.85,
+                    y: Math.random() * height * 0.4,
+                    len: Math.random() * 90 + 50,
+                    speed: Math.random() * 8 + 7,
+                    angle: Math.PI / 4.5,
+                    opacity: 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Estrellas parpadeantes
+                stars.forEach(s => {
+                    s.alpha += s.speed;
+                    if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = s.isGold
+                        ? `rgba(253, 230, 138, ${s.alpha})`
+                        : `rgba(248, 250, 252, ${s.alpha * 0.85})`;
+                    ctx.fill();
+                });
+
+                // Estrellas fugaces ocasionales
+                if (Math.random() < 0.008 && shootingStars.length < 2) {
+                    spawnShootingStar();
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    const endX = ss.x - Math.cos(ss.angle) * ss.len;
+                    const endY = ss.y - Math.sin(ss.angle) * ss.len;
+
+                    const grad = ctx.createLinearGradient(ss.x, ss.y, endX, endY);
+                    grad.addColorStop(0, `rgba(253, 224, 71, ${ss.opacity})`);
+                    grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(endX, endY);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    ss.x += Math.cos(ss.angle) * ss.speed;
+                    ss.y += Math.sin(ss.angle) * ss.speed;
+                    ss.opacity -= 0.015;
+
+                    if (ss.opacity <= 0 || ss.x > width || ss.y > height) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+
+                // Copos de nieve cayendo suavemente
+                snowflakes.forEach(fl => {
+                    fl.phase += 0.015;
+                    fl.y += fl.speedY;
+                    fl.x += Math.sin(fl.phase) * 0.45 + fl.drift;
+
+                    if (fl.y > height + 10) {
+                        fl.y = -10;
+                        fl.x = Math.random() * width;
+                    }
+                    if (fl.x > width + 10) fl.x = -10;
+                    if (fl.x < -10) fl.x = width + 10;
+
+                    ctx.beginPath();
+                    ctx.arc(fl.x, fl.y, fl.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(241, 245, 249, ${fl.opacity})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('load', () => {
+            initStarfield();
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>
